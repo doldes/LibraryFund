@@ -1,0 +1,182 @@
+<Window x:Class="LibraryFund.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="📚 Библиотечный фонд" 
+        Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📚 Управление библиотечным фондом" 
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <TabControl Grid.Row="1" Margin="0,5">
+            <TabItem Header="📖 Книги">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="1" Background="LightGray" CornerRadius="8" Padding="5" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="🔍" FontSize="18" VerticalAlignment="Center" Margin="10,0,5,0" Foreground="Black"/>
+                            <TextBox Grid.Column="1" x:Name="SearchBox" FontSize="14" Padding="8,6" 
+                         TextChanged="SearchBox_TextChanged"/>
+                            <Button Grid.Column="2" Content="❌ Очистить" Click="ClearSearch_Click" 
+                        Width="80" Margin="10,0,0,0" Padding="5"/>
+                        </Grid>
+                    </Border>
+
+                    <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,10">
+                        <Button Content="➕ Добавить" Click="AddBook_Click" Width="115" Margin="3" Padding="5,6"/>
+                        <Button Content="✏️ Редактировать" Click="EditBook_Click" Width="115" Margin="3" Padding="5,6"/>
+                        <Button Content="🗑️ Удалить" Click="DeleteBook_Click" Width="115" Margin="3" Padding="5,6"/>
+                        <Button Content="📖 Выдать" Click="IssueBook_Click" Width="115" Margin="3" Padding="5,6"/>
+                        <Button Content="🔄 Обновить" Click="Refresh_Click" Width="115" Margin="3" Padding="5,6"/>
+                        <Button Content="📚 Тестовые данные" Click="LoadMassTestData_Click" Width="150" Margin="3" Padding="5,6" Background="LightGreen"/>
+                    </WrapPanel>
+
+                    <DataGrid Grid.Row="2" x:Name="BooksGrid" AutoGenerateColumns="False" 
+                        SelectionMode="Single" CanUserAddRows="False"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto"
+                        MinHeight="350"
+                        MaxHeight="380">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*"/>
+                            <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="150"/>
+                            <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="70"/>
+                            <DataGridTextColumn Header="Жанр" Binding="{Binding Genre}" Width="100"/>
+                            <DataGridTextColumn Header="Всего" Binding="{Binding TotalCopies}" Width="60"/>
+                            <DataGridTextColumn Header="Доступно" Binding="{Binding AvailableCopies}" Width="70"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="👥 Читатели">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="1" Background="LightGray
+                            " CornerRadius="8" Padding="5" Margin="0,0,0,10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="🔍" FontSize="18" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                            <TextBox Grid.Column="1" x:Name="ReaderSearchBox" FontSize="14" Padding="8,6" 
+                            TextChanged="ReaderSearchBox_TextChanged"/>
+                            <Button Grid.Column="2" Content="❌ Очистить" Click="ClearReaderSearch_Click" 
+                        Width="80" Margin="10,0,0,0" Padding="5"/>
+                        </Grid>
+                    </Border>
+
+                    <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,10">
+                        <Button Content="➕ Добавить читателя" Click="AddReader_Click" Width="130" Margin="3" Padding="5,6"/>
+                        <Button Content="✏️ Редактировать" Click="EditReader_Click" Width="130" Margin="3" Padding="5,6"/>
+                        <Button Content="🗑️ Удалить читателя" Click="DeleteReader_Click" Width="130" Margin="3" Padding="5,6"/>
+                        <Button Content="🔄 Обновить" Click="RefreshReaders_Click" Width="130" Margin="3" Padding="5,6"/>
+                    </WrapPanel>
+
+                    <DataGrid Grid.Row="2" x:Name="ReadersGrid" AutoGenerateColumns="False" SelectionMode="Single"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto"
+                  MinHeight="350" MaxHeight="450">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="№ читательского" Binding="{Binding LibraryCardNumber}" Width="130"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="110"/>
+                            <DataGridTextColumn Header="Дата регистрации" Binding="{Binding RegistrationDate, StringFormat=dd.MM.yyyy}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📋 Выдачи">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <WrapPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,10">
+                        <Button Content="✅ Вернуть книгу" Click="ReturnBook_Click" Width="120" Margin="3" Padding="5,6"/>
+                        <Button Content="🔄 Обновить список" Click="RefreshLoans_Click" Width="130" Margin="3" Padding="5,6"/>
+                    </WrapPanel>
+
+                    <DataGrid Grid.Row="1" x:Name="LoansGrid" AutoGenerateColumns="False" SelectionMode="Single"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Auto"
+                        MinHeight="350"
+                        MaxHeight="380">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Книга" Binding="{Binding BookTitle}" Width="*"/>
+                            <DataGridTextColumn Header="Читатель" Binding="{Binding ReaderName}" Width="150"/>
+                            <DataGridTextColumn Header="Дата выдачи" Binding="{Binding IssueDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                            <DataGridTextColumn Header="Срок возврата" Binding="{Binding DueDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                            <DataGridCheckBoxColumn Header="Просрочена" Binding="{Binding IsOverdue}" IsReadOnly="True" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="📊 Отчёты">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="📋 Генерация отчётов" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                    <WrapPanel Grid.Row="1" HorizontalAlignment="Left" Margin="0,0,0,20">
+                        <Button Content="📚 Список всех книг" Width="160" Margin="5" Padding="8,6" Click="ReportBooks_Click"/>
+                        <Button Content="👥 Список всех читателей" Width="180" Margin="5" Padding="8,6" Click="ReportReaders_Click"/>
+                        <Button Content="📖 Активные выдачи" Width="160" Margin="5" Padding="8,6" Click="ReportActiveLoans_Click"/>
+                        <Button Content="⚠️ Просроченные выдачи" Width="180" Margin="5" Padding="8,6" Click="ReportOverdue_Click"/>
+                        <Button Content="⭐ Топ популярных книг" Width="180" Margin="5" Padding="8,6" Click="ReportPopularBooks_Click"/>
+                        <Button Content="📊 Активность читателей" Width="190" Margin="5" Padding="8,6" Click="ReportReaderActivity_Click"/>
+                        <Button Content="💾 Сохранить отчёт" Click="ExportReportToExcel_Click" Width="180" Margin="5" Padding="8,6" Background="LightGreen" FontWeight="Bold"/>
+                    </WrapPanel>
+
+                    <GroupBox Grid.Row="2" Margin="0,5" Header="Предпросмотр">
+                        <DataGrid x:Name="ReportPreviewGrid" AutoGenerateColumns="True" 
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Auto"
+                          MinHeight="300"
+                          MaxHeight="300">
+                        </DataGrid>
+                    </GroupBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock x:Name="UserInfoText" Foreground="Gray" FontStyle="Italic" Margin="0,0,15,0"/>
+            <TextBlock x:Name="StatusText" Foreground="Gray" FontStyle="Italic"/>
+        </StackPanel>
+    </Grid>
+</Window>
